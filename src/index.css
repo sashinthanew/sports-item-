@@ -6,6 +6,75 @@
 
 @layer base {
   :root {
+    /* Light theme - warm and inviting */
+    --background: 48 100% 96%;
+    --foreground: 222 47% 11%;
+
+    --card: 48 80% 98%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 48 80% 98%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Light navy primary */
+    --primary: 48 60% 92%;
+    --primary-foreground: 222 47% 11%;
+
+    /* Vibrant orange accent - energy & sport */
+    --secondary: 24 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 48 50% 94%;
+    --muted-foreground: 220 15% 40%;
+
+    /* Electric orange for highlights */
+    --accent: 24 100% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 48 40% 88%;
+    --input: 48 50% 95%;
+    --ring: 24 100% 50%;
+
+    --radius: 1rem;
+
+    /* Custom sport palette */
+    --sport-orange: 24 100% 50%;
+    --sport-orange-glow: 24 100% 60%;
+    --sport-navy: 222 47% 11%;
+    --sport-navy-light: 222 35% 20%;
+    --sport-success: 142 76% 45%;
+    --sport-warning: 38 92% 50%;
+    --sport-info: 199 89% 48%;
+
+    /* Gradients */
+    --gradient-sport: linear-gradient(135deg, hsl(24, 100%, 50%) 0%, hsl(35, 100%, 55%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(48, 80%, 97%) 0%, hsl(48, 100%, 96%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(48, 80%, 98%) 0%, hsl(48, 60%, 95%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(24, 100%, 50%, 0.08) 0%, transparent 70%);
+
+    /* Shadows */
+    --shadow-sport: 0 10px 40px -10px hsl(24 100% 50% / 0.2);
+    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.08);
+    --shadow-glow: 0 0 60px -15px hsl(24 100% 50% / 0.15);
+
+    /* Mobile safe areas */
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    --nav-height: 5rem;
+
+    --sidebar-background: 48 80% 98%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 24 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 48 50% 94%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 48 40% 88%;
+    --sidebar-ring: 24 100% 50%;
+  }
+
+  .dark {
     /* Athletic dark theme - inspired by premium sports apps */
     --background: 222 47% 6%;
     --foreground: 0 0% 98%;
@@ -72,10 +141,6 @@
     --sidebar-accent-foreground: 0 0% 98%;
     --sidebar-border: 222 30% 18%;
     --sidebar-ring: 24 100% 50%;
-  }
-
-  .dark {
-    /* Same as root - app is dark by default */
   }
 }
 

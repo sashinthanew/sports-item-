@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Search, Bell, ShoppingCart, User, Mic } from 'lucide-react';  // Added Mic import
+import { Search, Bell, ShoppingCart, User, Mic, Sun, Moon } from 'lucide-react';  // Added Mic, Sun, Moon imports
 import { useNavigate } from 'react-router-dom';
 import { MobileLayout } from '@/components/MobileLayout';
 import { ProductCard } from '@/components/ProductCard';
 import { CategoryPill } from '@/components/CategoryPill';
 import { products, categories } from '@/data/products';
 import { useCart } from '@/contexts/CartContext';
+import { useTheme } from '@/contexts/ThemeContext';
 
 declare global {
   interface Window {
@@ -20,6 +21,7 @@ const Index = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
   const { totalItems } = useCart();
+  const { theme, toggleTheme } = useTheme();
 
   // Added: Function to handle voice search
   const handleVoiceSearch = () => {
@@ -72,6 +74,17 @@ const Index = () => {
             <h1 className="text-xl sm:text-2xl font-bold text-foreground">SportGear</h1>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              onClick={toggleTheme}
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-muted flex items-center justify-center"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4 sm:w-5 sm:h-5 text-foreground" />
+              ) : (
+                <Moon className="w-4 h-4 sm:w-5 sm:h-5 text-foreground" />
+              )}
+            </motion.button>
             <motion.button
               whileTap={{ scale: 0.9 }}
               className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-muted flex items-center justify-center"

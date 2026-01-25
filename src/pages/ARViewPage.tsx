@@ -32,16 +32,20 @@ const ARViewPage = () => {
             animate={{ y: ['0%', '100%', '0%'] }}
             transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
             className="absolute left-4 right-4 h-0.5 bg-gradient-to-r from-transparent via-accent to-transparent"
-            style={{ top: '30%' }}
+            style={{ top: '35%' }}
           />
         )}
 
-        {/* AR Object Placement */}
+        {/* AR Object Placement - FIXED CENTERING */}
         {isPlaced && (
           <motion.div
             initial={{ opacity: 0, scale: 0.5, y: 100 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+            className="absolute left-1/2 -translate-x-1/2"
+            style={{ 
+              top: 'calc(50% - 100px)', // Offset upward to account for bottom controls
+              transform: 'translateX(-50%)'
+            }}
           >
             <motion.div
               animate={{ 
@@ -52,15 +56,15 @@ const ARViewPage = () => {
                 y: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
                 rotateY: { duration: 8, repeat: Infinity, ease: 'linear' }
               }}
-              className="relative"
+              className="relative flex items-center justify-center"
             >
               <img
                 src={selectedProduct.image}
                 alt={selectedProduct.name}
-                className="w-48 h-48 object-cover rounded-2xl shadow-2xl"
+                className="w-56 h-56 object-cover rounded-2xl shadow-2xl"
               />
               {/* Shadow */}
-              <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-32 h-4 bg-black/30 rounded-full blur-lg" />
+              <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-40 h-5 bg-black/40 rounded-full blur-xl" />
             </motion.div>
           </motion.div>
         )}
@@ -89,7 +93,8 @@ const ARViewPage = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute top-1/3 left-0 right-0 text-center px-8 z-10"
+          className="absolute left-0 right-0 text-center px-8 z-10"
+          style={{ top: 'calc(50% - 120px)' }}
         >
           <div className="bg-card/80 backdrop-blur rounded-2xl p-6">
             <h2 className="text-xl font-bold text-foreground mb-2">📱 AR Camera View</h2>
